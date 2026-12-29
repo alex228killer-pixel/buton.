@@ -1,0 +1,111 @@
+import React, { useState } from 'react';
+
+
+const flowers = [
+{ id: 1, name: 'Нежность', price: 2500, category: 'Розы', image: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?w=600' },
+{ id: 2, name: 'Розовый рассвет', price: 3200, category: 'Букеты', image: 'https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600' },
+{ id: 3, name: 'Белая мечта', price: 2800, category: 'Розы', image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=600' },
+{ id: 4, name: 'Цветочное настроение', price: 3500, category: 'Микс', image: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600' }
+];
+
+
+export default function App() {
+const [category, setCategory] = useState('Все');
+const [cart, setCart] = useState([]);
+const [favorites, setFavorites] = useState([]);
+
+
+const filtered = category === 'Все'
+? flowers
+: flowers.filter(f => f.category === category);
+
+
+return (
+
+
+
+
+BUTON.
+
+
+Ош, Кыргызстан⌄
+
+
+
+
+
+  <section className="hero">
+    <p>ЦВЕТЫ С ЛЮБОВЬЮ</p>
+    <h1>Дарите красивые моменты.</h1>
+    <span>Лучшие букеты от цветочных магазинов Оша</span>
+  </section>
+
+  <div className="search">
+    <span>⌕</span>
+    <input placeholder="Найти любимые цветы..." />
+  </div>
+
+  <section className="categories">
+    <h2>Категории</h2>
+    <div className="category-list">
+      {['Все', 'Розы', 'Букеты', 'Микс'].map(item => (
+        <button
+          key={item}
+          className={category === item ? 'active' : ''}
+          onClick={() => setCategory(item)}
+        >
+          {item}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section className="catalog">
+    <div className="section-heading">
+      <h2>Популярные букеты</h2>
+      <span>{filtered.length} товара</span>
+    </div>
+
+    <div className="products">
+      {filtered.map(flower => (
+        <article className="product" key={flower.id}>
+          <div className="product-image">
+            <img src={flower.image} alt={flower.name} />
+            <button
+              className="heart"
+              onClick={() => setFavorites(old =>
+                old.includes(flower.id)
+                  ? old.filter(id => id !== flower.id)
+                  : [...old, flower.id]
+              )}
+            >
+              {favorites.includes(flower.id) ? '♥' : '♡'}
+            </button>
+          </div>
+          <div className="product-info">
+            <span>{flower.category}</span>
+            <h3>{flower.name}</h3>
+            <div className="product-bottom">
+              <strong>{flower.price.toLocaleString('ru-RU')} сом</strong>
+              <button onClick={() => setCart(old => [...old, flower.id])}>+</button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <nav className="bottom-nav">
+    <div>⌂<small>Главная</small></div>
+    <div>♡<small>Избранное {favorites.length || ''}</small></div>
+    <div onClick={() => alert('В корзине: ' + cart.length + ' товаров')}>
+      🛍<small>Корзина {cart.length || ''}</small>
+    </div>
+    <div>♙<small>Профиль</small></div>
+  </nav>
+</main>
+
+
+
+);
+}
